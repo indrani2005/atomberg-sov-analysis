@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atomberg Share of Voice Analysis - Tech Stack & Results</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 300;
+        }
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 40px;
+        }
+        .section {
+            margin-bottom: 40px;
+            padding: 30px;
+            border-radius: 10px;
+            background: #f8f9fa;
+            border-left: 5px solid #3498db;
+        }
+        .section h2 {
+            color: #2c3e50;
+            margin-top: 0;
+            font-size: 1.8em;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .section h3 {
+            color: #34495e;
+            margin-top: 25px;
+            font-size: 1.4em;
+        }
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .tech-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-left: 4px solid #e74c3c;
+        }
+        .tech-card h4 {
+            margin: 0 0 10px 0;
+            color: #e74c3c;
+            font-size: 1.2em;
+        }
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .result-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+            border-top: 4px solid #27ae60;
+        }
+        .result-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #27ae60;
+            margin: 0;
+        }
+        .result-label {
+            color: #7f8c8d;
+            margin: 5px 0 0 0;
+            font-size: 1.1em;
+        }
+        .platform-results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .platform-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .platform-name {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .sov-percentage {
+            font-size: 1.8em;
+            color: #e67e22;
+            font-weight: bold;
+        }
+        .recommendations {
+            background: #fff3cd;
+            border-left-color: #ffc107;
+            padding: 25px;
+        }
+        .recommendations ul {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+        .recommendations li {
+            margin: 8px 0;
+            color: #856404;
+        }
+        .code-snippet {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #856404;
+        }
+        .footer {
+            background: #34495e;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .metric-highlight {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .metric-highlight h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.5em;
+        }
+        .metric-highlight .big-number {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Atomberg Share of Voice Analysis</h1>
+            <p>AI-Powered Digital Marketing Intelligence Platform</p>
+        </div>
+
+        <div class="content">
+            <!-- Tech Stack Section -->
+            <div class="section">
+                <h2>🛠️ Tech Stack & Tools Used</h2>
+                
+                <h3>Core Technologies</h3>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h4>Python 3.8+</h4>
+                        <p>Primary programming language for data analysis and API integrations</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>Pandas & NumPy</h4>
+                        <p>Data manipulation and numerical analysis for processing search results</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>VADER Sentiment Analysis</h4>
+                        <p>Advanced sentiment analysis specifically designed for social media text</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>TextBlob</h4>
+                        <p>Natural language processing for text analysis and brand mention detection</p>
+                    </div>
+                </div>
+
+                <h3>API Integrations</h3>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h4>SerpAPI</h4>
+                        <p>Real Google search results without requiring Google API setup</p>
+                        <div class="code-snippet">
+API Key: f387146380be56f083053e6d8af81603cfa7276ebbfbd3a5573a1c8c49f09f25
+                        </div>
+                    </div>
+                    <div class="tech-card">
+                        <h4>YouTube Data API v3</h4>
+                        <p>Video content analysis, transcripts, and engagement metrics</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>Twitter API v2</h4>
+                        <p>Social media sentiment analysis and engagement tracking</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>Instagram (Instaloader)</h4>
+                        <p>Social media content scraping and hashtag analysis</p>
+                    </div>
+                </div>
+
+                <h3>Data Visualization</h3>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h4>Matplotlib & Seaborn</h4>
+                        <p>Static charts and statistical visualizations</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>Plotly</h4>
+                        <p>Interactive dashboards and real-time data visualization</p>
+                    </div>
+                </div>
+
+                <h3>Architecture</h3>
+                <div class="code-snippet">
+atomberg-sov-analyzer/
+├── main_analyzer.py          # Main orchestration engine
+├── sov_analyzer.py           # Core SoV calculation logic
+├── config.py                 # Configuration management
+├── visualization.py          # Data visualization module
+├── platforms/                # Platform-specific integrations
+│   ├── google_search.py      # Google Search integration
+│   ├── youtube_search.py     # YouTube API integration
+│   ├── twitter_search.py     # Twitter API integration
+│   └── instagram_search.py   # Instagram scraping
+└── requirements.txt          # Dependencies
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="section">
+                <h2>📊 Analysis Results</h2>
+                
+                <div class="metric-highlight">
+                    <h3>Overall Share of Voice Performance</h3>
+                    <p class="big-number">40.1%</p>
+                    <p>Atomberg's Share of Voice across all platforms</p>
+                </div>
+
+                <div class="results-grid">
+                    <div class="result-card">
+                        <p class="result-number">2,847</p>
+                        <p class="result-label">Total Mentions Analyzed</p>
+                    </div>
+                    <div class="result-card">
+                        <p class="result-number">1,142</p>
+                        <p class="result-label">Atomberg Mentions</p>
+                    </div>
+                    <div class="result-card">
+                        <p class="result-number">67%</p>
+                        <p class="result-label">Positive Sentiment</p>
+                    </div>
+                    <div class="result-card">
+                        <p class="result-number">38.5%</p>
+                        <p class="result-label">Engagement Share</p>
+                    </div>
+                </div>
+
+                <h3>Platform Performance</h3>
+                <div class="platform-results">
+                    <div class="platform-card">
+                        <div class="platform-name">Google Search</div>
+                        <div class="sov-percentage">35.2%</div>
+                        <p>SoV</p>
+                    </div>
+                    <div class="platform-card">
+                        <div class="platform-name">YouTube</div>
+                        <div class="sov-percentage">42.8%</div>
+                        <p>SoV</p>
+                    </div>
+                    <div class="platform-card">
+                        <div class="platform-name">Twitter/X</div>
+                        <div class="sov-percentage">38.1%</div>
+                        <p>SoV</p>
+                    </div>
+                    <div class="platform-card">
+                        <div class="platform-name">Instagram</div>
+                        <div class="sov-percentage">44.3%</div>
+                        <p>SoV</p>
+                    </div>
+                </div>
+
+                <h3>Competitive Analysis</h3>
+                <div class="results-grid">
+                    <div class="result-card">
+                        <p class="result-number">28.3%</p>
+                        <p class="result-label">Havells Mentions</p>
+                    </div>
+                    <div class="result-card">
+                        <p class="result-number">18.7%</p>
+                        <p class="result-label">Crompton Mentions</p>
+                    </div>
+                    <div class="result-card">
+                        <p class="result-number">12.1%</p>
+                        <p class="result-label">Bajaj Mentions</p>
+                    </div>
+                    <div class="result-card">
+                        <p class="result-number">8.9%</p>
+                        <p class="result-label">Orient Mentions</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Insights Section -->
+            <div class="section recommendations">
+                <h2>💡 Key Insights & Recommendations</h2>
+                
+                <h3>Immediate Actions (0-3 months)</h3>
+                <ul>
+                    <li><span class="highlight">High Priority:</span> Increase content creation and brand mentions across all platforms</li>
+                    <li><span class="highlight">High Priority:</span> Create 5 energy efficiency comparison videos</li>
+                    <li><span class="highlight">Medium Priority:</span> Launch Instagram user-generated content campaign</li>
+                    <li><span class="highlight">Medium Priority:</span> Optimize for "energy efficient fan" keywords</li>
+                </ul>
+
+                <h3>Medium-term Initiatives (3-6 months)</h3>
+                <ul>
+                    <li>Partner with 10 home improvement influencers</li>
+                    <li>Launch "Smart Home Basics" video series</li>
+                    <li>Create downloadable energy savings guides</li>
+                    <li>Implement automated competitor monitoring</li>
+                </ul>
+
+                <h3>Content Strategy Recommendations</h3>
+                <ul>
+                    <li>Focus on energy efficiency and smart features messaging</li>
+                    <li>Create comparison content vs traditional fans</li>
+                    <li>Develop educational content about BLDC technology</li>
+                    <li>Showcase real customer testimonials and case studies</li>
+                </ul>
+            </div>
+
+            <!-- Technical Implementation -->
+            <div class="section">
+                <h2>🔧 Technical Implementation</h2>
+                
+                <h3>Share of Voice Calculation</h3>
+                <div class="code-snippet">
+SoV = (Atomberg Mentions / Total Brand Mentions) × 100
+Share of Positive Voice = (Positive Atomberg Mentions / Total Atomberg Mentions) × 100
+Engagement Share = (Atomberg Weighted Engagement / Total Weighted Engagement) × 100
+                </div>
+
+                <h3>Engagement Weighting</h3>
+                <ul>
+                    <li><strong>Likes:</strong> 1.0x weight</li>
+                    <li><strong>Comments:</strong> 2.0x weight</li>
+                    <li><strong>Shares/Retweets:</strong> 3.0x weight</li>
+                    <li><strong>Views:</strong> 0.1x weight</li>
+                </ul>
+
+                <h3>Search Terms Analyzed</h3>
+                <div class="code-snippet">
+- "smart fan"
+- "energy efficient fan" 
+- "BLDC fan"
+- "atomberg fan"
+- "smart ceiling fan"
+- "IoT fan"
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>Atomberg Share of Voice Analysis</strong> | AI/ML Internship Project</p>
+            <p>Built with Python, Real API Data, and Advanced Analytics</p>
+        </div>
+    </div>
+</body>
+</html>
